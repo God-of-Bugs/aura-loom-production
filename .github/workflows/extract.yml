@@ -1,0 +1,32 @@
+name: Extract project tarball
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and commit project files
+        run: |
+          set -e
+          mkdir -p /tmp/extract
+          tar -xzf aura-loom-production.tar.gz -C /tmp/extract
+          SRC=/tmp/extract
+          if [ ! -f "$SRC/package.json" ]; then
+            for d in /tmp/extract/*/; do
+              if [ -f "${d}package.json" ]; then SRC="${d%/}"; fi
+            done
+          fi
+          echo "Source dir: $SRC"
+          ls -la "$SRC"
+          test -f "$SRC/package.json"
+          rsync -a --exclude .git "$SRC"/ ./
+          rm -f aura-loom-production.tar.gz .github/workflows/extract.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "God-of-Bugs"
+          git config user.email "itsmayank.codes@gmail.com"
+          git add -A
+          git commit -m "AURA & LOOM production source"
+          git push
