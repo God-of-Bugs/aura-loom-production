@@ -1,0 +1,81 @@
+export type Product={id:string;slug:string;name:string;category:string;subcategory:string;priceInr:number;colour:string;fabric:string;stock:number;isNew:boolean;badge?:string;image:string;sizes:string[];description:string;care:string};
+const BASE_PRODUCTS:Product[]=[{id:'w1',slug:'terracotta-linen-wrap-dress',name:'Terracotta Linen Wrap Dress',category:'women',subcategory:'Dresses',priceInr:5499,colour:'Terracotta',fabric:'Linen',stock:3,isNew:true,image:'/images/products/w1.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable linen, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'w2',slug:'ivory-linen-co-ord-set',name:'Ivory Linen Co-ord Set',category:'women',subcategory:'Linen Co-ords',priceInr:6299,colour:'Ivory',fabric:'Linen',stock:12,isNew:true,image:'/images/products/w2.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable linen, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'w3',slug:'olive-blazer-set',name:'Olive Blazer Set',category:'women',subcategory:'Blazers',priceInr:7999,colour:'Olive',fabric:'Organic Cotton',stock:8,isNew:false,image:'/images/products/w3.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'w4',slug:'ecru-ribbed-knit-top',name:'Ecru Ribbed Knit Top',category:'women',subcategory:'Tops',priceInr:2499,colour:'Ecru',fabric:'Organic Cotton',stock:20,isNew:true,image:'/images/products/w4.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'w5',slug:'sand-pleated-trousers',name:'Sand Pleated Trousers',category:'women',subcategory:'Trousers',priceInr:3499,colour:'Sand',fabric:'Linen',stock:15,isNew:false,image:'/images/products/w5.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable linen, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'w6',slug:'charcoal-wool-coat-dress',name:'Charcoal Wool Coat Dress',category:'women',subcategory:'Dresses',priceInr:8999,colour:'Charcoal',fabric:'Wool',stock:5,isNew:false,image:'/images/products/w6.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable wool, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'m1',slug:'olive-linen-overshirt',name:'Olive Linen Overshirt',category:'men',subcategory:'Overshirts',priceInr:3999,colour:'Olive',fabric:'Linen',stock:14,isNew:true,image:'/images/products/m1.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable linen, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'m2',slug:'ivory-linen-shirt',name:'Ivory Linen Shirt',category:'men',subcategory:'Linen Shirts',priceInr:2999,colour:'Ivory',fabric:'Linen',stock:25,isNew:true,image:'/images/products/m2.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable linen, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'m3',slug:'relaxed-sand-trousers',name:'Relaxed Sand Trousers',category:'men',subcategory:'Relaxed Trousers',priceInr:3299,colour:'Sand',fabric:'Organic Cotton',stock:18,isNew:false,image:'/images/products/m3.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'m4',slug:'charcoal-knit-sweater',name:'Charcoal Knit Sweater',category:'men',subcategory:'Knitwear',priceInr:4499,colour:'Charcoal',fabric:'Wool',stock:9,isNew:false,image:'/images/products/m4.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable wool, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'m5',slug:'terracotta-camp-shirt',name:'Terracotta Camp Shirt',category:'men',subcategory:'Linen Shirts',priceInr:2799,colour:'Terracotta',fabric:'Linen',stock:16,isNew:true,image:'/images/products/m5.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable linen, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'m6',slug:'ecru-unstructured-blazer',name:'Ecru Unstructured Blazer',category:'men',subcategory:'Blazers',priceInr:6999,colour:'Ecru',fabric:'Linen',stock:7,isNew:false,image:'/images/products/m6.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable linen, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'e1',slug:'white-organic-tee',name:'White Organic Tee',category:'essentials',subcategory:'Tees',priceInr:1299,colour:'White',fabric:'Organic Cotton',stock:60,isNew:true,image:'/images/products/e1.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'e2',slug:'olive-hoodie',name:'Olive Hoodie',category:'essentials',subcategory:'Hoodies',priceInr:2499,colour:'Olive',fabric:'Organic Cotton',stock:30,isNew:true,image:'/images/products/e2.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'e3',slug:'ivory-sweatshirt',name:'Ivory Sweatshirt',category:'essentials',subcategory:'Hoodies',priceInr:2199,colour:'Ivory',fabric:'Organic Cotton',stock:28,isNew:false,image:'/images/products/e3.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'e4',slug:'charcoal-joggers',name:'Charcoal Joggers',category:'essentials',subcategory:'Trousers',priceInr:1999,colour:'Charcoal',fabric:'Organic Cotton',stock:35,isNew:false,image:'/images/products/e4.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'e5',slug:'terracotta-long-sleeve-tee',name:'Terracotta Long-Sleeve Tee',category:'essentials',subcategory:'Tees',priceInr:1499,colour:'Terracotta',fabric:'Organic Cotton',stock:40,isNew:true,image:'/images/products/e5.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'e6',slug:'sand-shorts-set',name:'Sand Shorts Set',category:'essentials',subcategory:'Sets',priceInr:2699,colour:'Sand',fabric:'Linen',stock:22,isNew:false,image:'/images/products/e6.webp',sizes:['XS','S','M','L','XL','XXL'],description:'Breathable linen, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'a1',slug:'canvas-tote-bag',name:'Canvas Tote Bag',category:'accessories',subcategory:'Bags',priceInr:1199,colour:'Ecru',fabric:'Organic Cotton',stock:50,isNew:true,image:'/images/products/a1.webp',sizes:['One Size'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'a2',slug:'terracotta-scarf',name:'Terracotta Scarf',category:'accessories',subcategory:'Scarves',priceInr:999,colour:'Terracotta',fabric:'Wool',stock:45,isNew:false,image:'/images/products/a2.webp',sizes:['One Size'],description:'Breathable wool, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'a3',slug:'leather-belt',name:'Leather Belt',category:'accessories',subcategory:'Belts',priceInr:1499,colour:'Brown',fabric:'Leather',stock:38,isNew:false,image:'/images/products/a3.webp',sizes:['One Size'],description:'Breathable leather, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'a4',slug:'olive-cap',name:'Olive Cap',category:'accessories',subcategory:'Caps',priceInr:899,colour:'Olive',fabric:'Organic Cotton',stock:55,isNew:true,image:'/images/products/a4.webp',sizes:['One Size'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'a5',slug:'ivory-muffler',name:'Ivory Muffler',category:'accessories',subcategory:'Scarves',priceInr:1099,colour:'Ivory',fabric:'Wool',stock:33,isNew:false,image:'/images/products/a5.webp',sizes:['One Size'],description:'Breathable wool, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
+{id:'a6',slug:'sand-crossbody-bag',name:'Sand Crossbody Bag',category:'accessories',subcategory:'Bags',priceInr:1899,colour:'Sand',fabric:'Organic Cotton',stock:26,isNew:true,image:'/images/products/a6.webp',sizes:['One Size'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'}];
+
+// Catalogue depth: colour/style variants reusing the studio photography (no external images).
+type Row=[string,string,string,string,number,string,string,string,number,boolean,string?];
+const EXTRA_ROWS:Row[]=[
+['w7','Sage Linen Shirt Dress','women','Dresses',4799,'Olive','Linen','w1',11,true,'New'],
+['w8','Clay Wrap Midi Dress','women','Dresses',5299,'Terracotta','Organic Cotton','w1',6,false,'Bestseller'],
+['w9','Stone Linen Co-ord Set','women','Linen Co-ords',5999,'Sand','Linen','w2',14,true],
+['w10','Charcoal Tailored Blazer','women','Blazers',7499,'Charcoal','Wool','w3',4,false,'Low stock'],
+['w11','Olive Double-Breasted Blazer','women','Blazers',7799,'Olive','Organic Cotton','w3',9,true],
+['w12','Ivory Ribbed Tank Top','women','Tops',1799,'Ivory','Organic Cotton','w4',32,false],
+['w13','Terracotta Knit Top','women','Tops',2299,'Terracotta','Organic Cotton','w4',18,true],
+['w14','Ecru Wide-Leg Trousers','women','Trousers',3699,'Ecru','Linen','w5',13,false],
+['w15','Olive Pleated Trousers','women','Trousers',3599,'Olive','Organic Cotton','w5',10,true],
+['w16','Sand Wool Coat Dress','women','Dresses',8499,'Sand','Wool','w6',3,false,'Limited'],
+['w17','Ivory Linen Sundress','women','Dresses',4499,'Ivory','Linen','w2',16,true],
+['w18','Charcoal Linen Trousers','women','Trousers',3399,'Charcoal','Linen','w5',12,false],
+['m7','Sand Linen Overshirt','men','Overshirts',3799,'Sand','Linen','m1',15,true],
+['m8','Charcoal Overshirt Jacket','men','Overshirts',4299,'Charcoal','Organic Cotton','m1',8,false,'Bestseller'],
+['m9','Olive Linen Shirt','men','Linen Shirts',2899,'Olive','Linen','m2',21,true],
+['m10','Ecru Camp Collar Shirt','men','Linen Shirts',2699,'Ecru','Linen','m5',17,false],
+['m11','Olive Relaxed Trousers','men','Relaxed Trousers',3199,'Olive','Organic Cotton','m3',14,true],
+['m12','Charcoal Relaxed Trousers','men','Relaxed Trousers',3299,'Charcoal','Linen','m3',9,false],
+['m13','Ecru Wool Knit Sweater','men','Knitwear',4299,'Ecru','Wool','m4',7,true],
+['m14','Olive Crew Knit','men','Knitwear',3999,'Olive','Wool','m4',5,false,'Low stock'],
+['m15','Sand Unstructured Blazer','men','Blazers',6799,'Sand','Linen','m6',6,true],
+['m16','Ivory Linen Shorts','men','Relaxed Trousers',2199,'Ivory','Linen','m3',24,true],
+['e7','Charcoal Organic Tee','essentials','Tees',1299,'Charcoal','Organic Cotton','e1',58,false,'Bestseller'],
+['e8','Sand Organic Tee','essentials','Tees',1249,'Sand','Organic Cotton','e1',44,true],
+['e9','Ecru Hoodie','essentials','Hoodies',2399,'Ecru','Organic Cotton','e2',26,true],
+['e10','Charcoal Hoodie','essentials','Hoodies',2499,'Charcoal','Organic Cotton','e2',19,false],
+['e11','Olive Sweatshirt','essentials','Hoodies',2099,'Olive','Organic Cotton','e3',23,true],
+['e12','Sand Joggers','essentials','Trousers',1899,'Sand','Organic Cotton','e4',31,false],
+['e13','Olive Long-Sleeve Tee','essentials','Tees',1449,'Olive','Organic Cotton','e5',37,true],
+['e14','Ivory Shorts Set','essentials','Sets',2599,'Ivory','Linen','e6',15,true],
+['e15','Terracotta Shorts Set','essentials','Sets',2649,'Terracotta','Organic Cotton','e6',12,false],
+['a7','Olive Canvas Tote','accessories','Bags',1249,'Olive','Organic Cotton','a1',42,true],
+['a8','Charcoal Tote Bag','accessories','Bags',1299,'Charcoal','Organic Cotton','a1',35,false],
+['a9','Ivory Wool Scarf','accessories','Scarves',1049,'Ivory','Wool','a2',29,true],
+['a10','Olive Wool Scarf','accessories','Scarves',999,'Olive','Wool','a2',4,false,'Low stock'],
+['a11','Tan Leather Belt','accessories','Belts',1399,'Brown','Leather','a3',27,false],
+['a12','Sand Cap','accessories','Caps',849,'Sand','Organic Cotton','a4',48,true],
+['a13','Charcoal Cap','accessories','Caps',899,'Charcoal','Organic Cotton','a4',39,false],
+['a14','Terracotta Muffler','accessories','Scarves',1149,'Terracotta','Wool','a5',21,true],
+['a15','Olive Crossbody Bag','accessories','Bags',1949,'Olive','Organic Cotton','a6',18,true,'New'],
+];
+const slugify=(n:string)=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const DESC:Record<string,string>={Linen:'Airy European flax linen that softens with every wash. Cut relaxed for Indian summers and layered evenings.', 'Organic Cotton':'GOTS-certified organic cotton with a dry, breathable hand-feel. Pre-washed so the fit stays true.',Wool:'Responsibly sourced wool, naturally temperature-regulating and odour-resistant between washes.',Leather:'Vegetable-tanned leather that ages into a rich patina. Made to be repaired, not replaced.'};
+const EXTRA_PRODUCTS:Product[]=EXTRA_ROWS.map(([id,name,category,subcategory,priceInr,colour,fabric,img,stock,isNew,badge])=>({id,slug:slugify(name),name,category,subcategory,priceInr,colour,fabric,stock,isNew,badge,image:'/images/products/'+img+'.webp',sizes:category==='accessories'?['One Size']:['XS','S','M','L','XL','XXL'],description:DESC[fabric]||DESC.Linen,care:fabric==='Leather'?'Wipe with a dry cloth. Condition occasionally.':fabric==='Wool'?'Dry clean or gentle wool cycle. Dry flat in shade.':'Gentle machine wash cold. Dry in shade. Warm iron if needed.'}));
+export const PRODUCTS:Product[]=[...BASE_PRODUCTS,...EXTRA_PRODUCTS];
+export const CATEGORIES=[{slug:'women',label:'Women'},{slug:'men',label:'Men'},{slug:'essentials',label:'Essentials'},{slug:'accessories',label:'Accessories'}];
+
+export const CURRENCIES={INR:{symbol:'₹',rate:1,label:'India (INR)'},AED:{symbol:'AED ',rate:0.044,label:'UAE (AED)'},GBP:{symbol:'£',rate:0.0093,label:'UK (GBP) — Phase 2'},EUR:{symbol:'€',rate:0.011,label:'Europe (EUR) — Phase 2'}} as const;
+export type Currency=keyof typeof CURRENCIES;
+export const ACTIVE_CURRENCIES:Currency[]=['INR','AED']; // GBP/EUR unlock in Phase 2
+export function formatPrice(inr:number,cur:Currency){const c=CURRENCIES[cur];const v=Math.round(inr*c.rate);return c.symbol+v.toLocaleString(cur==='INR'?'en-IN':'en-US');}
+export const FREE_SHIPPING_INR=2999;

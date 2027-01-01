@@ -1,0 +1,3 @@
+name,category,subcategory,price_inr,stock,colour,fabric,image,sizes,badge,is_new,description
+Sample Linen Dress,women,Dresses,4999,20,Ivory,Linen,/images/products/w1.webp,XS|S|M|L|XL|XXL,New,true,Airy linen dress
+Sample Organic Tee,essentials,Tees,1299,60,White,Organic Cotton,/images/products/e1.webp,XS|S|M|L|XL|XXL,,true,Organic cotton tee
