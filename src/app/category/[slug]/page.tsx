@@ -1,4 +1,8 @@
-import CategoryClient from '@/components/CategoryClient'; import {CATEGORIES} from '@/lib/products';
-export const revalidate=60; // ISR
-export function generateStaticParams(){return CATEGORIES.map(c=>({slug:c.slug}));}
-export default async function Category({params}:{params:Promise<{slug:string}>}){const{slug}=await params;return <CategoryClient slug={slug}/>;} 
+import {Suspense} from 'react'; import {notFound} from 'next/navigation';
+import PlpClient from '@/components/PlpClient'; import {CATEGORIES} from '@/lib/products';
+export const dynamic='force-dynamic'; // filter state lives in URL params
+export default async function Category({params}:{params:Promise<{slug:string}>}){
+ const{slug}=await params;
+ if(!CATEGORIES.some(c=>c.slug===slug))notFound();
+ return <Suspense><PlpClient preset={{kind:'category',slug}}/></Suspense>;
+}

@@ -15,6 +15,7 @@ export default function ProductCard({p}:{p:Product}){
     aria-label={p.name}>
     <Image src={p.image} alt={p.name} width={585} height={660}
      sizes="(max-width:820px) 46vw, (max-width:1200px) 23vw, 260px"
+     style={{objectPosition:p.focal||'center'}}
      loading="lazy" quality={85}/></Link>
    {(p.badge||p.isNew)&&<span className="tag">{p.badge||'New'}</span>}
    <button className="wish" aria-pressed={wished}
