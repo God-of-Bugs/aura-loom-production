@@ -24,54 +24,7 @@ const BASE_PRODUCTS:Product[]=[{id:'w1',slug:'terracotta-linen-wrap-dress',name:
 {id:'a5',slug:'ivory-muffler',name:'Ivory Muffler',category:'accessories',subcategory:'Scarves',priceInr:1099,colour:'Ivory',fabric:'Wool',stock:33,isNew:false,image:'/images/products/a5.webp',sizes:['One Size'],description:'Breathable wool, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'},
 {id:'a6',slug:'sand-crossbody-bag',name:'Sand Crossbody Bag',category:'accessories',subcategory:'Bags',priceInr:1899,colour:'Sand',fabric:'Organic Cotton',stock:26,isNew:true,image:'/images/products/a6.webp',sizes:['One Size'],description:'Breathable organic cotton, cut for an easy drape. Made in small batches from responsibly sourced fibres.',care:'Gentle machine wash cold. Dry in shade. Warm iron if needed.'}];
 
-// Catalogue depth: colour/style variants reusing the studio photography (no external images).
-type Row=[string,string,string,string,number,string,string,string,number,boolean,string?];
-const EXTRA_ROWS:Row[]=[
-['w7','Sage Linen Shirt Dress','women','Dresses',4799,'Sage','Linen','w1',11,true,'New'],
-['w8','Clay Wrap Midi Dress','women','Dresses',5299,'Clay','Organic Cotton','w1',6,false,'Bestseller'],
-['w9','Stone Linen Co-ord Set','women','Linen Co-ords',5999,'Sand','Linen','w2',14,true],
-['w10','Charcoal Tailored Blazer','women','Blazers',7499,'Charcoal','Wool','w3',4,false,'Low stock'],
-['w11','Olive Double-Breasted Blazer','women','Blazers',7799,'Olive','Organic Cotton','w3',9,true],
-['w12','Ivory Ribbed Tank Top','women','Tops',1799,'Ivory','Organic Cotton','w4',32,false],
-['w13','Terracotta Knit Top','women','Tops',2299,'Terracotta','Organic Cotton','w4',18,true],
-['w14','Ecru Wide-Leg Trousers','women','Trousers',3699,'Ecru','Linen','w5',13,false],
-['w15','Olive Pleated Trousers','women','Trousers',3599,'Olive','Organic Cotton','w5',10,true],
-['w16','Sand Wool Coat Dress','women','Dresses',8499,'Sand','Wool','w6',3,false,'Limited'],
-['w17','Ivory Linen Sundress','women','Dresses',4499,'Ivory','Linen','w2',16,true],
-['w18','Charcoal Linen Trousers','women','Trousers',3399,'Charcoal','Linen','w5',12,false],
-['m7','Sand Linen Overshirt','men','Overshirts',3799,'Sand','Linen','m1',15,true],
-['m8','Charcoal Overshirt Jacket','men','Overshirts',4299,'Charcoal','Organic Cotton','m1',8,false,'Bestseller'],
-['m9','Olive Linen Shirt','men','Linen Shirts',2899,'Olive','Linen','m2',21,true],
-['m10','Ecru Camp Collar Shirt','men','Linen Shirts',2699,'Ecru','Linen','m5',17,false],
-['m11','Olive Relaxed Trousers','men','Relaxed Trousers',3199,'Olive','Organic Cotton','m3',14,true],
-['m12','Charcoal Relaxed Trousers','men','Relaxed Trousers',3299,'Charcoal','Linen','m3',9,false],
-['m13','Ecru Wool Knit Sweater','men','Knitwear',4299,'Ecru','Wool','m4',7,true],
-['m14','Olive Crew Knit','men','Knitwear',3999,'Olive','Wool','m4',5,false,'Low stock'],
-['m15','Sand Unstructured Blazer','men','Blazers',6799,'Sand','Linen','m6',6,true],
-['m16','Ivory Linen Shorts','men','Relaxed Trousers',2199,'Ivory','Linen','m3',24,true],
-['e7','Charcoal Organic Tee','essentials','Tees',1299,'Charcoal','Organic Cotton','e1',58,false,'Bestseller'],
-['e8','Sand Organic Tee','essentials','Tees',1249,'Sand','Organic Cotton','e1',44,true],
-['e9','Ecru Hoodie','essentials','Hoodies',2399,'Ecru','Organic Cotton','e2',26,true],
-['e10','Charcoal Hoodie','essentials','Hoodies',2499,'Charcoal','Organic Cotton','e2',19,false],
-['e11','Olive Sweatshirt','essentials','Hoodies',2099,'Olive','Organic Cotton','e3',23,true],
-['e12','Sand Joggers','essentials','Trousers',1899,'Sand','Organic Cotton','e4',31,false],
-['e13','Olive Long-Sleeve Tee','essentials','Tees',1449,'Olive','Organic Cotton','e5',37,true],
-['e14','Ivory Shorts Set','essentials','Sets',2599,'Ivory','Linen','e6',15,true],
-['e15','Terracotta Shorts Set','essentials','Sets',2649,'Terracotta','Organic Cotton','e6',12,false],
-['a7','Olive Canvas Tote','accessories','Bags',1249,'Olive','Organic Cotton','a1',42,true],
-['a8','Charcoal Tote Bag','accessories','Bags',1299,'Charcoal','Organic Cotton','a1',35,false],
-['a9','Ivory Wool Scarf','accessories','Scarves',1049,'Ivory','Wool','a2',29,true],
-['a10','Olive Wool Scarf','accessories','Scarves',999,'Olive','Wool','a2',4,false,'Low stock'],
-['a11','Tan Leather Belt','accessories','Belts',1399,'Brown','Leather','a3',27,false],
-['a12','Sand Cap','accessories','Caps',849,'Sand','Organic Cotton','a4',48,true],
-['a13','Charcoal Cap','accessories','Caps',899,'Charcoal','Organic Cotton','a4',39,false],
-['a14','Terracotta Muffler','accessories','Scarves',1149,'Terracotta','Wool','a5',21,true],
-['a15','Olive Crossbody Bag','accessories','Bags',1949,'Olive','Organic Cotton','a6',18,true,'New'],
-];
-const slugify=(n:string)=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const DESC:Record<string,string>={Linen:'Airy European flax linen that softens with every wash. Cut relaxed for Indian summers and layered evenings.', 'Organic Cotton':'GOTS-certified organic cotton with a dry, breathable hand-feel. Pre-washed so the fit stays true.',Wool:'Responsibly sourced wool, naturally temperature-regulating and odour-resistant between washes.',Leather:'Vegetable-tanned leather that ages into a rich patina. Made to be repaired, not replaced.'};
-const EXTRA_PRODUCTS:Product[]=EXTRA_ROWS.map(([id,name,category,subcategory,priceInr,colour,fabric,img,stock,isNew,badge])=>({id,slug:slugify(name),name,category,subcategory,priceInr,colour,fabric,stock,isNew,badge,image:'/images/products/'+img+'.webp',sizes:category==='accessories'?['One Size']:['XS','S','M','L','XL','XXL'],description:DESC[fabric]||DESC.Linen,care:fabric==='Leather'?'Wipe with a dry cloth. Condition occasionally.':fabric==='Wool'?'Dry clean or gentle wool cycle. Dry flat in shade.':'Gentle machine wash cold. Dry in shade. Warm iron if needed.'}));
-export const PRODUCTS:Product[]=[...BASE_PRODUCTS,...EXTRA_PRODUCTS];
+export const PRODUCTS:Product[]=BASE_PRODUCTS;
 export const CATEGORIES=[{slug:'women',label:'Women'},{slug:'men',label:'Men'},{slug:'essentials',label:'Essentials'},{slug:'accessories',label:'Accessories'}];
 
 export const CURRENCIES={INR:{symbol:'₹',rate:1,label:'India (INR)'},AED:{symbol:'AED ',rate:0.044,label:'UAE (AED)'},GBP:{symbol:'£',rate:0.0093,label:'UK (GBP) — Phase 2'},EUR:{symbol:'€',rate:0.011,label:'Europe (EUR) — Phase 2'}} as const;

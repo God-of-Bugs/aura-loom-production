@@ -18,6 +18,10 @@ const seed=():Store=>({products:PRODUCTS,
 export function readStore():Store{
  for(const dir of DIRS){try{
   const s={...seed(),...JSON.parse(fs.readFileSync(path.join(dir,'store.json'),'utf8'))};
+  // Catalogue trimmed to the 24 unique-photo products (2027-01-02): drop the
+  // old colour-variant ids from any persisted store; admin-added ids stay.
+  const REMOVED=new Set(['w7','w8','w9','w10','w11','w12','w13','w14','w15','w16','w17','w18','m7','m8','m9','m10','m11','m12','m13','m14','m15','m16','e7','e8','e9','e10','e11','e12','e13','e14','e15','a7','a8','a9','a10','a11','a12','a13','a14','a15']);
+  s.products=s.products.filter((p:Product)=>!REMOVED.has(p.id));
   const have=new Set(s.products.map((p:Product)=>p.id));
   for(const p of PRODUCTS)if(!have.has(p.id))s.products.push(p);
   return s;}catch{}}
