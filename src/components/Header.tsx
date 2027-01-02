@@ -3,6 +3,7 @@ import Link from 'next/link'; import Image from 'next/image'; import {useEffect,
 import {usePathname} from 'next/navigation'; import {useStore} from './StoreProvider';
 import {formatPrice,FREE_SHIPPING_INR} from '@/lib/products';
 import SearchBox from './SearchBox';
+import ThemeToggle from './ThemeToggle';
 const MENU:{label:string;href:string;subs:string[]}[]=[
  {label:'Women',href:'/category/women',subs:['Dresses','Linen Co-ords','Blazers','Tops','Trousers']},
  {label:'Men',href:'/category/men',subs:['Overshirts','Linen Shirts','Relaxed Trousers','Knitwear']},
@@ -45,6 +46,7 @@ export default function Header({announcement}:{announcement?:string}){
    <Link href="/" className="logo" onClick={close}>AURA &amp; LOOM</Link>
    <SearchBox cls="header-search"/>
    <div className="hactions">
+    <ThemeToggle/>
     <Link href="/wishlist" className="haction"
      aria-label={ready?'Wishlist, '+wishlist.length+' items':'Wishlist'}>{heart}
      <span className="haction-label">Wishlist</span>

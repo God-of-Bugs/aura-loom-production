@@ -11,5 +11,13 @@ export const metadata={metadataBase:new URL(SITE),title:{default:'AURA & LOOM â€
  twitter:{card:'summary_large_image',title:'AURA & LOOM',description:'Contemporary sustainable fashion.',images:['/images/hero.webp']}};
 export default function RootLayout({children}:{children:React.ReactNode}){
  const store=readStore();const banner=activeBanners(store)[0];
- return <html lang="en" className={cormorant.variable+' '+inter.variable}><body><StoreProvider><a className="skip" href="#main">Skip to content</a><Header announcement={banner?banner.text:undefined}/><main id="main">{children}</main><Footer/><BottomNav/><CartDrawer/>
+ /* Theme before first paint: stored choice wins, else system preference.
+    Runs inline in <head> so there is no flash of the wrong theme. */
+ const themeScript="(function(){try{var t=localStorage.getItem('al-theme');"
+  +"if(t!=='dark'&&t!=='light')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';"
+  +"document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;"
+  +"var m=document.querySelector('meta[name=\"theme-color\"]');"
+  +"if(m)m.setAttribute('content',t==='dark'?'#171A15':'#FAF9F6');}catch(e){}})();";
+ return <html lang="en" className={cormorant.variable+' '+inter.variable} suppressHydrationWarning>
+ <head><script dangerouslySetInnerHTML={{__html:themeScript}}/></head><body><StoreProvider><a className="skip" href="#main">Skip to content</a><Header announcement={banner?banner.text:undefined}/><main id="main">{children}</main><Footer/><BottomNav/><CartDrawer/>
  <WhatsAppButton/><Analytics/></StoreProvider></body></html>;}
