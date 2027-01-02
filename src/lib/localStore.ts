@@ -1,7 +1,10 @@
 import fs from 'fs'; import path from 'path';
 import {PRODUCTS,Product} from './products';
 // Preview persistence only. Production uses PostgreSQL via DATABASE_URL (see db/migrations).
-const DIR=path.join(process.cwd(),'.local-data'); const FILE=path.join(DIR,'store.json');
+// Vercel's filesystem is read-only except /tmp: try the project dir first
+// (local dev), fall back to /tmp (ephemeral) so writes never throw and hang
+// a form. Real persistence arrives with PostgreSQL.
+const DIRS=[path.join(process.cwd(),'.local-data'),path.join('/tmp','aura-loom-data')];
 export type Banner={id:string;title:string;text:string;active:boolean;startsAt?:string;endsAt?:string};
 export type Promo={code:string;percent:number;active:boolean;startsAt?:string;expiresAt?:string;usageCount?:number;maxUses?:number;type?:'percent'|'flat';flatInr?:number;minOrderInr?:number;minOrderAed?:number};
 export type Cms={announcement:string;heroHeadline:string;heroSub:string;heroCtaLabel:string;heroCtaHref:string;flashSaleText:string};
@@ -13,11 +16,16 @@ const seed=():Store=>({products:PRODUCTS,
  promos:[{code:'AURA10',percent:10,active:true,usageCount:0}],
  orders:[],newsletter:[],messages:[],returns:[],cms:{announcement:'Free Express Shipping on orders above ₹2,999',heroHeadline:'Clothing that breathes with you',heroSub:'Linen, organic cotton and wool — cut easy, made honestly, worn for years.',heroCtaLabel:'Shop Women',heroCtaHref:'/category/women',flashSaleText:''}});
 export function readStore():Store{
- try{const s={...seed(),...JSON.parse(fs.readFileSync(FILE,'utf8'))};
+ for(const dir of DIRS){try{
+  const s={...seed(),...JSON.parse(fs.readFileSync(path.join(dir,'store.json'),'utf8'))};
   const have=new Set(s.products.map((p:Product)=>p.id));
   for(const p of PRODUCTS)if(!have.has(p.id))s.products.push(p);
-  return s;}catch{return seed();}}
-export function writeStore(s:Store){fs.mkdirSync(DIR,{recursive:true});fs.writeFileSync(FILE,JSON.stringify(s,null,2));}
+  return s;}catch{}}
+ return seed();}
+export function writeStore(s:Store):boolean{
+ for(const dir of DIRS){try{fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,'store.json'),JSON.stringify(s,null,2));return true;}catch{}}
+ return false;}
 export function activeBanners(s:Store){const now=Date.now();
  return s.banners.filter(b=>b.active&&(!b.startsAt||Date.parse(b.startsAt)<=now)&&(!b.endsAt||Date.parse(b.endsAt)>=now));}
 export function promoUsable(p:Promo){const now=Date.now();return p.active&&(!p.startsAt||Date.parse(p.startsAt)<=now)&&(!p.expiresAt||Date.parse(p.expiresAt)>=now)&&(!p.maxUses||(p.usageCount||0)<p.maxUses);}

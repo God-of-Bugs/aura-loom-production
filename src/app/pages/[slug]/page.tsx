@@ -4,7 +4,7 @@ const PAGES:Record<string,[string,string]>={
  'our-craft':['Our Craft','We work with small-batch looms and publish our fabric sources. Linen, organic cotton and wool, cut easy and made to be repaired, not replaced.'],
  'sustainability':['Sustainability Report','Our annual report covers fibre sourcing, dye processes, packaging and repair rates. The first full report publishes with the seasonal collection.'],
  'careers':['Careers','We hire slowly and kindly. Write to us with your portfolio and the role you want to grow into.'],
- 'contact':['Contact','WhatsApp us for order help, or email hello@auraloom.example. We reply within one business day.'],
+ 'contact':['Contact','Send us a message with the form below — order help, sizing, anything else. We reply within one business day.'],
  'privacy':['Privacy Policy','We collect only what an order needs. Payment details never touch our servers; they stay with the payment gateway. Full policy text is finalised before any public launch.'],
  'faq':['Frequently Asked Questions',''],
  'delivery-returns':['Delivery & Returns',''],

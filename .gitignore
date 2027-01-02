@@ -5,3 +5,8 @@ node_modules/
 .local-data/
 *.log
 .DS_Store
+
+# Local-only notes — never commit
+AUDIT-*.md
+DESIGN-NOTES.md
+SPEC-COMPLIANCE.md

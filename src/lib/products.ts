@@ -27,8 +27,8 @@ const BASE_PRODUCTS:Product[]=[{id:'w1',slug:'terracotta-linen-wrap-dress',name:
 // Catalogue depth: colour/style variants reusing the studio photography (no external images).
 type Row=[string,string,string,string,number,string,string,string,number,boolean,string?];
 const EXTRA_ROWS:Row[]=[
-['w7','Sage Linen Shirt Dress','women','Dresses',4799,'Olive','Linen','w1',11,true,'New'],
-['w8','Clay Wrap Midi Dress','women','Dresses',5299,'Terracotta','Organic Cotton','w1',6,false,'Bestseller'],
+['w7','Sage Linen Shirt Dress','women','Dresses',4799,'Sage','Linen','w1',11,true,'New'],
+['w8','Clay Wrap Midi Dress','women','Dresses',5299,'Clay','Organic Cotton','w1',6,false,'Bestseller'],
 ['w9','Stone Linen Co-ord Set','women','Linen Co-ords',5999,'Sand','Linen','w2',14,true],
 ['w10','Charcoal Tailored Blazer','women','Blazers',7499,'Charcoal','Wool','w3',4,false,'Low stock'],
 ['w11','Olive Double-Breasted Blazer','women','Blazers',7799,'Olive','Organic Cotton','w3',9,true],

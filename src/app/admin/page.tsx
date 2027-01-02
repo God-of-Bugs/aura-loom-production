@@ -4,7 +4,7 @@ const EMPTY={id:'',slug:'',name:'',category:'women',subcategory:'Dresses',priceI
 export default function Admin(){const[authed,setAuthed]=useState(false);const[tab,setTab]=useState('dashboard');
  const[data,setData]=useState<any>(null);const[msg,setMsg]=useState('');const[form,setForm]=useState<any>(EMPTY);
  const[openOrder,setOpenOrder]=useState<string|null>(null);const[query,setQuery]=useState('');
- const load=async()=>{const r=await fetch('/api/admin/products');if(r.ok){setData(await r.json());setAuthed(true);}};
+ const load=async()=>{const r=await fetch('/api/admin/products');if(r.ok){setData(await r.json());setAuthed(true);}else{window.location.replace('/admin/login');}};
  useEffect(()=>{load();},[]);
  const login=async(e:any)=>{e.preventDefault();const f=new FormData(e.target);
   const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.get('email'),password:f.get('password')})});
@@ -31,7 +31,8 @@ export default function Admin(){const[authed,setAuthed]=useState(false);const[ta
    sizes:String(form.sizes).split(',').map((s:string)=>s.trim()).filter(Boolean)}});setForm(EMPTY);};
  return <div className="wrap admin"><nav aria-label="Admin sections">{tabs.map(t=>
   <button key={t} aria-pressed={tab===t} className={'btn '+(tab===t?'':'ghost')} onClick={()=>setTab(t)}>
-  {t[0].toUpperCase()+t.slice(1)}{t==='inbox'&&unread>0?' ('+unread+')':''}</button>)}</nav>
+  {t[0].toUpperCase()+t.slice(1)}{t==='inbox'&&unread>0?' ('+unread+')':''}</button>)}
+  <button className="btn ghost" onClick={async()=>{await fetch('/api/admin/logout',{method:'POST'});window.location.replace('/admin/login');}}>Log out</button></nav>
  {ro&&<p className="notice">Viewer role: read-only. Changes need an admin login.</p>}
  {data.role==='MARKETING_EDITOR'&&<p className="notice">Marketing editor: catalogue, campaign, banners and promos. Orders/returns/inbox are super-admin only.</p>}
  {msg&&<p role="status" className="muted">{msg}</p>}
