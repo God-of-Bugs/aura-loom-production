@@ -6,7 +6,7 @@ export type PromoState={code:string;percent:number}|null;
 type Ctx={cart:CartItem[];ready:boolean;add:(p:Product,size:string)=>void;
  remove:(id:string,size:string)=>void;setQty:(id:string,size:string,q:number)=>void;
  clear:()=>void;currency:Currency;setCurrency:(c:Currency)=>void;
- wishlist:string[];toggleWish:(id:string)=>void;
+ wishlist:string[];toggleWish:(id:string,silent?:boolean)=>void;
  cartOpen:boolean;setCartOpen:(b:boolean)=>void;
  promo:PromoState;applyPromo:(code:string)=>Promise<boolean>;clearPromo:()=>void};
 const C=createContext<Ctx>(null as any); export const useStore=()=>useContext(C);
@@ -24,6 +24,7 @@ export default function StoreProvider({children}:{children:React.ReactNode}){
  const[cart,setCart]=useState<CartItem[]>([]);const[currency,setCurrency]=useState<Currency>('INR');
  const[wishlist,setWishlist]=useState<string[]>([]);const[cartOpen,setCartOpen]=useState(false);
  const[promo,setPromo]=useState<PromoState>(null);const[ready,setReady]=useState(false);
+ const[toast,setToast]=useState('');
  useEffect(()=>{try{
   setCart(capCart(JSON.parse(localStorage.getItem('al_cart')||'[]')));
   setWishlist(JSON.parse(localStorage.getItem('al_wish')||'[]'));
@@ -52,7 +53,13 @@ export default function StoreProvider({children}:{children:React.ReactNode}){
  const setQty=(id:string,size:string,q:number)=>setCart(p=>capCart(
   q<1?p.filter(x=>!(x.productId===id&&x.size===size))
      :p.map(x=>x.productId===id&&x.size===size?{...x,qty:q}:x)));
- const toggleWish=(id:string)=>setWishlist(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
+ const toggleWish=(id:string,silent=false)=>{
+  const has=wishlist.includes(id);
+  setWishlist(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
+  if(!silent){const name=PRODUCTS.find(x=>x.id===id)?.name||'Piece';
+   setToast(has?name+' removed from wishlist':name+' saved to wishlist');}};
+ useEffect(()=>{if(!toast)return;
+  const t=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(t);},[toast]);
  const applyPromo=async(code:string)=>{
   const clean=code.trim().toUpperCase();if(!clean)return false;
   try{const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),10000);
@@ -68,4 +75,5 @@ export default function StoreProvider({children}:{children:React.ReactNode}){
   setCurrency:(c)=>{setCurrency(c);localStorage.setItem('al_cur',c);
    document.cookie='al_cur='+c+'; path=/; max-age='+(60*60*24*180)+'; samesite=lax';},
   wishlist,toggleWish,cartOpen,setCartOpen,promo,applyPromo,
-  clearPromo:()=>setPromo(null)}}>{children}</C.Provider>;}
+  clearPromo:()=>setPromo(null)}}>{children}
+ {toast&&<div className="toast" role="status">{toast}</div>}</C.Provider>;}

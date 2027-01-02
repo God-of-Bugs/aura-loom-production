@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react'; import Link from 'next/link'; i
 import {PRODUCTS,CATEGORIES,formatPrice,FREE_SHIPPING_INR} from '@/lib/products';
 import {useStore} from '@/components/StoreProvider'; import ProductCard from '@/components/ProductCard';
 import RecentlyViewed,{recordView} from '@/components/RecentlyViewed'; import {track} from '@/lib/analytics';
+import {useFocusTrap} from '@/components/useFocusTrap';
 const COLOURS:Record<string,string>={Terracotta:'#B4654A',Ivory:'#EFE9DC',Olive:'#6B7250',Ecru:'#E4DCC8',Sand:'#D6C3A3',Charcoal:'#333',White:'#fff',Brown:'#7A5230'};
 
 /* PDP (redesign plan §3.5): breadcrumb, no preselected size (wrong-size
@@ -14,6 +15,7 @@ export default function PdpClient({slug}:{slug:string}){
  const[size,setSize]=useState('');const[zoom,setZoom]=useState(false);
  const[guide,setGuide]=useState(false);const[unit,setUnit]=useState<'cm'|'in'>('cm');
  const[sizeErr,setSizeErr]=useState(false);const sizesRef=useRef<HTMLDivElement>(null);
+ const guideRef=useFocusTrap(guide,()=>setGuide(false));
  useEffect(()=>{if(p){recordView(p.id);
   track('ViewContent',{content_ids:[p.id],content_name:p.name,value:p.priceInr,currency:'INR'});}},[p]);
  if(!p)return <div className="wrap"><h1>Product not found</h1><Link href="/shop">Back to shop</Link></div>;
@@ -41,7 +43,7 @@ export default function PdpClient({slug}:{slug:string}){
   aria-label={zoom?'Zoom out':'Zoom in on product photo'} onClick={()=>setZoom(!zoom)}
   style={{border:0,padding:0,width:'100%',display:'block'}}>
  <Image className="main" src={p.image} alt={p.name} width={585} height={660}
-  sizes="(max-width:820px) 100vw, 640px" priority quality={90}
+  sizes="(max-width:820px) 100vw, 640px" priority quality={85}
   style={{objectPosition:p.focal||'center top'}}/></button>
  <p className="muted">Tap photo to zoom.</p></div>
 
@@ -80,7 +82,7 @@ export default function PdpClient({slug}:{slug:string}){
   <button className="btn ghost pdp-wish-btn" aria-pressed={wished}
    aria-label={wished?'Remove '+p.name+' from wishlist':'Add '+p.name+' to wishlist'}
    onClick={()=>toggleWish(p.id)}>
-   <span aria-hidden="true">{wished?'♥':'♡'}</span> {wished?'Wishlisted':'Wishlist'}</button>
+   <span key={String(wished)} className="wish-heart" aria-hidden="true">{wished?'♥':'♡'}</span> {wished?'Wishlisted':'Wishlist'}</button>
  </div>
 
  <div className="pdp-delivery">
@@ -112,8 +114,8 @@ export default function PdpClient({slug}:{slug:string}){
  <h2>You May Also Like</h2>
  <div className="grid">{alsoLike.map(x=><ProductCard key={x.id} p={x}/>)}</div>
  <RecentlyViewed exclude={p.id}/>
- {guide&&<div className="modal" role="dialog" aria-modal="true" aria-label="Size guide"><div>
-  <div className="row"><h3>Size Guide</h3><button onClick={()=>setGuide(false)}>Close</button></div>
+ {guide&&<div className="modal" onClick={()=>setGuide(false)}><div ref={guideRef as any} role="dialog" aria-modal="true" aria-label="Size guide" onClick={e=>e.stopPropagation()}>
+  <div className="row"><h3>Size Guide</h3><button autoFocus onClick={()=>setGuide(false)}>Close</button></div>
   <div className="sizes">
    <button className={unit==='cm'?'sel':''} onClick={()=>setUnit('cm')}>cm</button>
    <button className={unit==='in'?'sel':''} onClick={()=>setUnit('in')}>inches</button></div>

@@ -1,9 +1,10 @@
 'use client';
-import Link from 'next/link'; import Image from 'next/image'; import {useEffect,useState} from 'react';
+import Link from 'next/link'; import Image from 'next/image'; import {useState} from 'react';
 import {PRODUCTS,formatPrice,FREE_SHIPPING_INR,CATEGORIES} from '@/lib/products';
 import {useStore} from './StoreProvider';
 import PriceBreakup from './PriceBreakup';
 import EmptyState from './EmptyState';
+import {useFocusTrap} from './useFocusTrap';
 
 /* Bag drawer (redesign plan §3.6): full price breakup via the shared
    PriceBreakup block, move-to-wishlist per line, honest empty state. */
@@ -13,10 +14,7 @@ export default function CartDrawer(){
  const[code,setCode]=useState('');const[msg,setMsg]=useState('');const[busy,setBusy]=useState(false);
  const lines=cart.map(c=>({c,p:PRODUCTS.find(x=>x.id===c.productId)!})).filter(x=>x.p);
  const subtotal=lines.reduce((a,x)=>a+x.p.priceInr*x.c.qty,0);
- useEffect(()=>{if(!cartOpen)return;
-  const h=(e:KeyboardEvent)=>{if(e.key==='Escape')setCartOpen(false);};
-  window.addEventListener('keydown',h);
-  return()=>window.removeEventListener('keydown',h);},[cartOpen,setCartOpen]);
+ const drawerRef=useFocusTrap(cartOpen,()=>setCartOpen(false));
  if(!cartOpen)return null;
  const apply=async()=>{setBusy(true);
   const ok=await applyPromo(code);setBusy(false);
@@ -26,7 +24,7 @@ export default function CartDrawer(){
   if(!wishlist.includes(id))toggleWish(id);
   remove(id,size);};
  return <div className="overlay" onClick={()=>setCartOpen(false)}>
- <aside className="drawer" role="dialog" aria-modal="true" aria-label="Shopping bag"
+ <aside ref={drawerRef as any} className="drawer" role="dialog" aria-modal="true" aria-label="Shopping bag"
   onClick={e=>e.stopPropagation()}>
  <div className="row"><h2>Your Bag</h2>
   <button autoFocus onClick={()=>setCartOpen(false)}>Close</button></div>

@@ -11,5 +11,5 @@ export const metadata={metadataBase:new URL(SITE),title:{default:'AURA & LOOM â€
  twitter:{card:'summary_large_image',title:'AURA & LOOM',description:'Contemporary sustainable fashion.',images:['/images/hero.webp']}};
 export default function RootLayout({children}:{children:React.ReactNode}){
  const store=readStore();const banner=activeBanners(store)[0];
- return <html lang="en" className={cormorant.variable+' '+inter.variable}><body><StoreProvider><Header announcement={banner?banner.text:undefined}/><a className="skip" href="#main">Skip to content</a><main id="main">{children}</main><Footer/><BottomNav/><CartDrawer/>
+ return <html lang="en" className={cormorant.variable+' '+inter.variable}><body><StoreProvider><a className="skip" href="#main">Skip to content</a><Header announcement={banner?banner.text:undefined}/><main id="main">{children}</main><Footer/><BottomNav/><CartDrawer/>
  <WhatsAppButton/><Analytics/></StoreProvider></body></html>;}

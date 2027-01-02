@@ -16,11 +16,11 @@ export default function ProductCard({p}:{p:Product}){
     <Image src={p.image} alt={p.name} width={585} height={660}
      sizes="(max-width:820px) 46vw, (max-width:1200px) 23vw, 260px"
      style={{objectPosition:p.focal||'center'}}
-     loading="lazy" quality={85}/></Link>
+     loading="lazy" quality={75}/></Link>
    {(p.badge||p.isNew)&&<span className="tag">{p.badge||'New'}</span>}
    <button className="wish" aria-pressed={wished}
     aria-label={(wished?'Remove ':'Add ')+p.name+(wished?' from wishlist':' to wishlist')}
-    onClick={()=>toggleWish(p.id)}>{wished?'♥':'♡'}</button>
+    onClick={()=>toggleWish(p.id)}><span key={String(wished)} className="wish-heart" aria-hidden="true">{wished?'♥':'♡'}</span></button>
    {!soldOut&&!quick&&<>
     <button className="quickbar" onClick={()=>setQuick(true)}
      aria-label={'Quick add '+p.name}>Quick Add +</button>

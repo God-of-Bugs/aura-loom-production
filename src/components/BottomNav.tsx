@@ -18,7 +18,7 @@ export default function BottomNav(){
  const count=cart.reduce((a,c)=>a+c.qty,0);
  const item=(href:string,label:string,icon:React.ReactNode,badge=0)=>{
   const on=href==='/'?pathname==='/':pathname.startsWith(href);
-  return <Link href={href} prefetch={false} className={'bnav-item'+(on?' on':'')}
+  return <Link href={href} className={'bnav-item'+(on?' on':'')}
    aria-current={on?'page':undefined}
    aria-label={badge>0?label+', '+badge+' items':label}>
    <span className="bnav-ico">{icon}

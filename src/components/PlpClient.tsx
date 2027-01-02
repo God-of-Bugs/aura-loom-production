@@ -1,10 +1,11 @@
 'use client';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState,useTransition} from 'react';
 import Link from 'next/link'; import {usePathname,useRouter,useSearchParams} from 'next/navigation';
 import {PRODUCTS,CATEGORIES,type Product} from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import RecentlyViewed from '@/components/RecentlyViewed';
 import EmptyState from '@/components/EmptyState';
+import {useFocusTrap} from '@/components/useFocusTrap';
 import {parseFilters,filtersToParams,applyFilters,facetCounts,
  activeFilterCount,emptyFilters,PRICE_BANDS,SIZE_ORDER,
  type FilterState,type SortKey} from '@/lib/filters';
@@ -31,6 +32,8 @@ export default function PlpClient({preset}:{preset:PlpPreset}){
  const sp=useSearchParams();const router=useRouter();const pathname=usePathname();
  const[items,setItems]=useState<Product[]>(PRODUCTS);
  const[sheet,setSheet]=useState(false);const[shown,setShown]=useState(24);
+ const[pending,startTransition]=useTransition();
+ const sheetRef=useFocusTrap(sheet,()=>setSheet(false));
  const restored=useRef(false);
 
  useEffect(()=>{fetch('/api/products').then(r=>r.json())
@@ -61,7 +64,7 @@ export default function PlpClient({preset}:{preset:PlpPreset}){
   if(preset.kind==='search'){if(f.q)params.set('q',f.q);else params.delete('q');}
   else params.delete('q');
   const qs=params.toString();
-  router.replace(qs?pathname+'?'+qs:pathname,{scroll:false});};
+  startTransition(()=>router.replace(qs?pathname+'?'+qs:pathname,{scroll:false}));};
  const toggle=(key:'category'|'sub'|'size'|'colour'|'fabric'|'price',v:string)=>{
   const cur=f[key];update({...f,[key]:cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]});};
  const clearAll=()=>update({...emptyFilters(f.q),category:lockedCat?[lockedCat]:[]});
@@ -182,7 +185,7 @@ export default function PlpClient({preset}:{preset:PlpPreset}){
           body="Loosen a filter, or start again from the full collection."
           action={{label:'Clear all filters',onClick:clearAll}}
           chips={SUGGEST.slice(0,4)}/>)
-     :<><div className="grid">{list.slice(0,shown)
+     :<><div className={"grid"+(pending?" grid-pending":"")} aria-busy={pending}>{list.slice(0,shown)
         .map(p=><ProductCard key={p.id} p={p}/>)}</div>
        {shown<list.length&&<p className="loadmore">
         <button className="btn ghost" onClick={()=>setShown(shown+24)}>
@@ -191,7 +194,7 @@ export default function PlpClient({preset}:{preset:PlpPreset}){
   </div>
 
   {sheet&&<div className="overlay" onClick={()=>setSheet(false)}>
-   <div className="fsheet" role="dialog" aria-modal="true" aria-label="Filters"
+   <div ref={sheetRef as any} className="fsheet" role="dialog" aria-modal="true" aria-label="Filters"
     onClick={e=>e.stopPropagation()}>
     <div className="row fsheet-head"><h2>Filters</h2>
      <button autoFocus onClick={()=>setSheet(false)}>Close</button></div>
