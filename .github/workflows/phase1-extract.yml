@@ -1,0 +1,38 @@
+name: Phase 1 extract (one-time)
+on:
+  push:
+    paths:
+      - .github/workflows/phase1-extract.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace tree with tarball contents
+        run: |
+          set -euo pipefail
+          cp README.md /tmp/README.keep
+          mkdir -p /tmp/extract
+          tar -xzf aura-loom-phase1.tar.gz -C /tmp/extract
+          echo "Tarball top level:"; ls -la /tmp/extract
+          PKG=$(find /tmp/extract -maxdepth 3 -name package.json -not -path '*/node_modules/*' | awk -F/ '{print NF, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          test -n "$PKG"
+          SRC=$(dirname "$PKG")
+          echo "Source root: $SRC"
+          rm -rf "$SRC/.git" "$SRC/node_modules" "$SRC/.next"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          cp /tmp/README.keep README.md
+          find . -path ./.git -prune -o -type f \( -iname 'AUDIT*' -o -iname 'DESIGN-NOTES*' -o -iname 'SPEC-COMPLIANCE*' -o -iname 'REDESIGN-PLAN*' \) -exec rm -fv {} +
+          rm -f aura-loom-phase1.tar.gz .github/workflows/phase1-extract.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Redesign Phase 1: search, bottom nav, cards, home"
+          git push origin HEAD:main
