@@ -482,7 +482,8 @@ button.chip{font:inherit;cursor:pointer}
 }
 
 /* Applied-filter chips */
-.applied{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.applied{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+.plp-content .applied{margin-top:14px}
 .applied-chip{border:1px solid var(--olive);color:var(--olive);background:var(--paper);
  border-radius:2px;padding:8px 12px;min-height:40px;font:inherit;font-size:13.5px;cursor:pointer}
 .applied-chip:hover{background:var(--olive);color:var(--paper)}
@@ -742,3 +743,34 @@ button.chip{font:inherit;cursor:pointer}
  .header-main,.logo,.grid-pending{transition:none}
 }
 @media print{.search-drop,.toast{display:none!important}}
+
+/* Hero + Shop the Look mobile fix (2027-01-02, Mayank's phone check):
+   hero.webp is 2288x1088 with BOTH models on the right (woman ~59-72% x,
+   man ~79-91% x) and empty wall on the left. The old mobile hero swapped in
+   women.webp (girl only), so the boy was literally absent on phones; centre
+   cover-crops also cut the man on narrow desktop/tablet. Phones now get
+   campaign-mobile.webp — a 920x1088 crop (x 1240-2160 of the source) with
+   both models full-length — shown at its exact aspect with the copy stacked
+   below, so nothing crops and the card covers nobody. Wider frames keep the
+   wide photo but anchor it right, where the models are. */
+.hero img{object-position:85% 22%}
+@media(max-width:560px){
+ .hero{display:flex;flex-direction:column;background:var(--ivory)}
+ .hero picture{display:block}
+ .hero img{height:auto;aspect-ratio:920/1088;object-fit:cover;object-position:center}
+ .hero .copy{position:static;max-width:none;margin:0;padding:20px 16px 22px;
+  background:var(--ivory);box-shadow:none}
+ .hero h1{font-size:28px}
+}
+/* Shop the Look: frame matches the photo's own aspect (was 16/10 cover at
+   50%, which cut the man at the right edge and misplaced hotspots). Phones
+   get the same both-models crop at exact aspect; hotspot coords switch via
+   --mx/--my so each + stays on its garment. */
+.look img{width:100%;height:auto;aspect-ratio:2288/1088;object-fit:cover;
+ object-position:center;display:block}
+.look .hotspot{left:var(--hx);top:var(--hy)}
+.look-grid .grid2>*{min-width:0}
+@media(max-width:560px){
+ .look img{aspect-ratio:920/1088}
+ .look .hotspot{left:var(--mx);top:var(--my);width:40px;height:40px}
+}

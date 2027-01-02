@@ -12,7 +12,7 @@ const heart=<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="
 const person=<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>;
 const bagIcon=<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>;
 export default function Header({announcement}:{announcement?:string}){
- const{cart,wishlist,currency,setCurrency,setCartOpen}=useStore();
+ const{cart,wishlist,currency,setCurrency,setCartOpen,ready}=useStore();
  const[open,setOpen]=useState<string|null>(null);const[menu,setMenu]=useState(false);
  const[shrunk,setShrunk]=useState(false);const headerRef=useRef<HTMLElement>(null);
  useEffect(()=>{ /* shrink slightly on scroll; publish real header height
@@ -46,15 +46,19 @@ export default function Header({announcement}:{announcement?:string}){
    <SearchBox cls="header-search"/>
    <div className="hactions">
     <Link href="/wishlist" className="haction"
-     aria-label={'Wishlist, '+wishlist.length+' items'}>{heart}
+     aria-label={ready?'Wishlist, '+wishlist.length+' items':'Wishlist'}>{heart}
      <span className="haction-label">Wishlist</span>
-     {wishlist.length>0&&<span className="bagbadge">{wishlist.length}</span>}</Link>
+     {/* Badge only after store hydration (ready) so the count never
+         flashes 0/absent-then-wrong on load; badge is absolutely
+         positioned, so appearing causes no layout shift. */}
+     {ready&&wishlist.length>0&&<span className="bagbadge">{wishlist.length}</span>}</Link>
     <Link href="/account" className="haction">{person}
      <span className="haction-label">Account</span></Link>
-    <button className="bagbtn haction" aria-label={'Open bag, '+count+' items'}
+    <button className="bagbtn haction"
+     aria-label={ready?'Open bag, '+count+' items':'Open bag'}
      onClick={()=>setCartOpen(true)}>{bagIcon}
      <span className="haction-label">Bag</span>
-     {count>0&&<span className="bagbadge">{count}</span>}</button>
+     {ready&&count>0&&<span className="bagbadge">{count}</span>}</button>
    </div>
   </div>
   <SearchBox cls="mobile-search"/>

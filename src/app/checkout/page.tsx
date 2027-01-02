@@ -29,6 +29,7 @@ export default function Checkout(){
 
  const lines=cart.map(c=>({c,p:PRODUCTS.find(x=>x.id===c.productId)!})).filter(x=>x.p);
  const subtotal=lines.reduce((a,x)=>a+x.p.priceInr*x.c.qty,0);
+ const units=lines.reduce((a,x)=>a+x.c.qty,0); /* units, not lines — matches bag badge */
  const{discount,total}=bagTotals(subtotal,promo?.percent||0);
 
  const validate=(f:FormData)=>{
@@ -168,7 +169,7 @@ export default function Checkout(){
 
   <section className="co-section" aria-labelledby="co-review">
    <h2 id="co-review"><span className="co-step">4</span> Review &amp; Place Order</h2>
-   <p className="muted">{lines.length} {lines.length===1?'item':'items'} ·
+   <p className="muted">{units+' '+(units===1?'item':'items')+' ·'}
     {' '}To pay <strong>{formatPrice(total,currency)}</strong>
     {discount>0?' · you save '+formatPrice(discount,currency):''}</p>
    {err&&<p className="lowstock" role="alert">{err}</p>}

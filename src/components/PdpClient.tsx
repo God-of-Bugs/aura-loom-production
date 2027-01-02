@@ -49,8 +49,8 @@ export default function PdpClient({slug}:{slug:string}){
 
  <div className="stickyinfo">
  <h1>{p.name}</h1>
- <p className="price pdp-price">{formatPrice(p.priceInr,currency)}
-  <span className="muted"> incl. taxes</span></p>
+ <p className="price pdp-price">{formatPrice(p.priceInr,currency)+' '}
+  <span className="muted">incl. taxes</span></p>
  <p className="muted pdp-ship-line">
   {p.priceInr>=FREE_SHIPPING_INR
    ?'Free express shipping on this piece'
@@ -60,7 +60,7 @@ export default function PdpClient({slug}:{slug:string}){
   {p.colour} · {p.fabric}</p>
  {!oneSize&&<p className="muted">Model is 5'10&quot; wearing size M</p>}
  {p.stock===0?<p className="lowstock">Sold out</p>
-  :p.stock<=3?<p className="lowstock">Only {p.stock} left in stock</p>
+  :p.stock<=3?<p className="lowstock">{'Only '+p.stock+' left in stock'}</p>
   :<p className="muted">In stock, ships in 24 hours</p>}
 
  {!oneSize&&<>

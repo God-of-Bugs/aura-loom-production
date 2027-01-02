@@ -164,15 +164,16 @@ export default function PlpClient({preset}:{preset:PlpPreset}){
     </select></label>
   </div>
 
-  {chips.length>0&&<div className="applied" aria-label="Applied filters">
-   {chips.map(c=><button key={c.label} className="applied-chip" onClick={c.remove}
-     aria-label={'Remove filter '+c.label}>{c.label}<span aria-hidden="true"> ×</span></button>)}
-   <button className="linkbtn" onClick={clearAll}>Clear all</button>
-  </div>}
-
   <div className="plp-layout">
    <aside className="filters plp-side" aria-label="Filters">{filterGroups}</aside>
-   <div>
+   <div className="plp-content">
+    {/* Chips live in the content column, never full-width over the
+        sticky filter sidebar (QA 2027-01-02 overlap bug). */}
+    {chips.length>0&&<div className="applied" aria-label="Applied filters">
+     {chips.map(c=><button key={c.label} className="applied-chip" onClick={c.remove}
+       aria-label={'Remove filter '+c.label}>{c.label}<span aria-hidden="true"> ×</span></button>)}
+     <button className="linkbtn" onClick={clearAll}>Clear all</button>
+    </div>}
     {list.length===0
      ?(preset.kind==='search'&&f.q&&active===0
        ?<><EmptyState title={'No matches for “'+f.q+'”'}

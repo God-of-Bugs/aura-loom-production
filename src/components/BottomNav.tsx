@@ -12,7 +12,7 @@ const BAG=ico(<><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8
 // bar owns the bottom edge: PDP buy bar, checkout, admin.
 export default function BottomNav(){
  const pathname=usePathname()||'/';
- const{cart,wishlist,setCartOpen}=useStore();
+ const{cart,wishlist,setCartOpen,ready}=useStore();
  if(pathname.startsWith('/product/')||pathname.startsWith('/checkout')
   ||pathname.startsWith('/admin'))return null;
  const count=cart.reduce((a,c)=>a+c.qty,0);
@@ -20,9 +20,9 @@ export default function BottomNav(){
   const on=href==='/'?pathname==='/':pathname.startsWith(href);
   return <Link href={href} className={'bnav-item'+(on?' on':'')}
    aria-current={on?'page':undefined}
-   aria-label={badge>0?label+', '+badge+' items':label}>
+   aria-label={ready&&badge>0?label+', '+badge+' items':label}>
    <span className="bnav-ico">{icon}
-    {badge>0&&<span className="bagbadge">{badge}</span>}</span>
+    {ready&&badge>0&&<span className="bagbadge">{badge}</span>}</span>
    <span>{label}</span></Link>;};
  return <nav className="bottomnav" aria-label="Primary">
   {item('/','Home',HOME)}
@@ -30,8 +30,8 @@ export default function BottomNav(){
   {item('/search','Search',SEARCH)}
   {item('/wishlist','Wishlist',HEART,wishlist.length)}
   <button className="bnav-item" onClick={()=>setCartOpen(true)}
-   aria-label={'Open bag, '+count+' items'}>
+   aria-label={ready?'Open bag, '+count+' items':'Open bag'}>
    <span className="bnav-ico">{BAG}
-    {count>0&&<span className="bagbadge">{count}</span>}</span>
+    {ready&&count>0&&<span className="bagbadge">{count}</span>}</span>
    <span>Bag</span></button>
  </nav>;}

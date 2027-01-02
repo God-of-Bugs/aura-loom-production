@@ -37,11 +37,13 @@ export default function ProductCard({p}:{p:Product}){
   <div className="card-info">
    <h3><Link href={'/product/'+p.slug} prefetch={false} title={p.name}>{p.name}</Link></h3>
    <p className="muted card-meta">{p.colour} · {p.fabric}</p>
-   <p className="price">{formatPrice(p.priceInr,currency)}{' '}
+   {/* Single-string text nodes so accessible text keeps its spaces
+       ("₹5,499 incl. taxes", "Only 3 left in stock") — QA 2027-01-02. */}
+   <p className="price">{formatPrice(p.priceInr,currency)+' '}
     <span className="muted incl">incl. taxes</span></p>
    <p className="card-status" aria-live="off">
     {soldOut?<span className="soldout">Sold out</span>
-     :p.stock<=3?<span className="lowstock">Only {p.stock} left in stock</span>
+     :p.stock<=3?<span className="lowstock">{'Only '+p.stock+' left in stock'}</span>
      :'\u00A0'}</p>
   </div>
  </article>;}
