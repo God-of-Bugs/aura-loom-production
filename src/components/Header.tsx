@@ -1,36 +1,74 @@
 'use client';
-import Link from 'next/link'; import Image from 'next/image'; import {useEffect,useState} from 'react'; import {useStore} from './StoreProvider';
+import Link from 'next/link'; import Image from 'next/image'; import {useEffect,useState} from 'react';
+import {usePathname} from 'next/navigation'; import {useStore} from './StoreProvider';
 import {formatPrice,FREE_SHIPPING_INR} from '@/lib/products';
 const MENU:{label:string;href:string;subs:string[]}[]=[
  {label:'Women',href:'/category/women',subs:['Dresses','Linen Co-ords','Blazers','Tops','Trousers']},
  {label:'Men',href:'/category/men',subs:['Overshirts','Linen Shirts','Relaxed Trousers','Knitwear']},
  {label:'Essentials',href:'/category/essentials',subs:['Tees','Hoodies','Sets']},
  {label:'Accessories',href:'/category/accessories',subs:['Bags','Scarves','Belts','Caps']}];
-export default function Header({announcement}:{announcement?:string}){const{cart,currency,setCurrency,setCartOpen}=useStore();const[open,setOpen]=useState<string|null>(null);const[menu,setMenu]=useState(false);const[search,setSearch]=useState('');
+const heart=<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.8 5c1.7 0 3.2.9 4.2 2.3C13 5.9 14.5 5 16.2 5c2.4 0 4.3 2 4.3 4.6 0 3.7-3.5 6.9-8.5 10.9Z"/></svg>;
+const person=<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>;
+const bagIcon=<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>;
+const searchIcon=<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>;
+export default function Header({announcement}:{announcement?:string}){
+ const{cart,wishlist,currency,setCurrency,setCartOpen}=useStore();
+ const[open,setOpen]=useState<string|null>(null);const[menu,setMenu]=useState(false);
+ const pathname=usePathname()||'/';
  const count=cart.reduce((a,c)=>a+c.qty,0);
  const close=()=>{setMenu(false);setOpen(null);};
- useEffect(()=>{const h=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};window.addEventListener('keydown',h);return()=>window.removeEventListener('keydown',h);},[]);
+ useEffect(()=>{const h=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};
+  window.addEventListener('keydown',h);return()=>window.removeEventListener('keydown',h);},[]);
  const announceText=(announcement||'Free Express Shipping on orders above ₹2,999')
   .replace('₹2,999',formatPrice(FREE_SHIPPING_INR,currency));
+ const searchForm=(cls:string)=><form className={cls} action="/search" role="search">
+  <span className="search-ico">{searchIcon}</span>
+  <input name="q" type="search" placeholder="Search dresses, linen, olive…"
+   aria-label="Search products" autoComplete="off"/></form>;
  return <><div className="announce"><span>{announceText}</span>
  <span className="region-switch" role="group" aria-label="Region and currency">
  <button aria-pressed={currency==='INR'} onClick={()=>setCurrency('INR')}>IN ₹</button>
  <button aria-pressed={currency==='AED'} onClick={()=>setCurrency('AED')}>AE AED</button></span></div>
  <header className="header">
- <button className="menu-btn" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?'✕':'☰'}</button>
- <Link href="/" className="logo" onClick={close}>AURA &amp; LOOM</Link>
- <nav className={'nav'+(menu?' open':'')} aria-label="Main">{MENU.map(m=><div key={m.label} className="navitem" onMouseEnter={()=>setOpen(m.label)} onMouseLeave={()=>setOpen(null)}>
-  <Link href={m.href} prefetch={false} onClick={close}>{m.label}</Link>
-  {open===m.label&&<div className="mega"><div>{m.subs.map(s=><Link key={s} href={'/shop?category='+m.href.split('/').pop()+'&sub='+encodeURIComponent(s)} prefetch={false} onClick={close}>{s}</Link>)}</div>
-  <Image src={m.label==='Men'?'/images/men.webp':'/images/women.webp'} alt={m.label+' campaign'} width={140} height={170} sizes="140px"/></div>}</div>)}
-  <Link href="/pages/our-craft" prefetch={false} onClick={close}>Our Craft</Link><Link href="/stores" prefetch={false} onClick={close}>Stores</Link>
-  <div className="mobile-tools">
-   <form action="/search" role="search"><input name="q" placeholder="Search products" aria-label="Search products"/></form>
-   <Link href="/wishlist" prefetch={false} onClick={close}>Wishlist</Link><Link href="/account" prefetch={false} onClick={close}>Account</Link>
+  <div className="header-main">
+   <button className="menu-btn" aria-label={menu?'Close menu':'Open menu'}
+    aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?'✕':'☰'}</button>
+   <Link href="/" className="logo" onClick={close}>AURA &amp; LOOM</Link>
+   {searchForm('header-search')}
+   <div className="hactions">
+    <Link href="/wishlist" prefetch={false} className="haction"
+     aria-label={'Wishlist, '+wishlist.length+' items'}>{heart}
+     <span className="haction-label">Wishlist</span>
+     {wishlist.length>0&&<span className="bagbadge">{wishlist.length}</span>}</Link>
+    <Link href="/account" prefetch={false} className="haction">{person}
+     <span className="haction-label">Account</span></Link>
+    <button className="bagbtn haction" aria-label={'Open bag, '+count+' items'}
+     onClick={()=>setCartOpen(true)}>{bagIcon}
+     <span className="haction-label">Bag</span>
+     {count>0&&<span className="bagbadge">{count}</span>}</button>
+   </div>
   </div>
- </nav>
- <div className="hactions">
-  <form action="/search" role="search"><input name="q" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search" aria-label="Search products"/></form>
-  <Link href="/wishlist" prefetch={false} aria-label="Wishlist">Wishlist</Link><Link href="/account" prefetch={false}>Account</Link>
-  <button className="bagbtn" aria-label={'Open bag, '+count+' items'} onClick={()=>setCartOpen(true)}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span className="baglabel">Bag</span>{count>0&&<span className="bagbadge">{count}</span>}</button>
- </div></header></>;}
+  {searchForm('mobile-search')}
+  <nav className={'nav'+(menu?' open':'')} aria-label="Main">
+   {MENU.map(m=><div key={m.label} className="navitem"
+     onMouseEnter={()=>setOpen(m.label)} onMouseLeave={()=>setOpen(null)}>
+    <Link href={m.href} prefetch={false} onClick={close}
+     className={pathname===m.href?'nav-on':undefined}
+     aria-current={pathname===m.href?'page':undefined}>{m.label}</Link>
+    {open===m.label&&<div className="mega"><div>
+     {m.subs.map(s=><Link key={s} prefetch={false} onClick={close}
+      href={'/shop?category='+m.href.split('/').pop()+'&sub='+encodeURIComponent(s)}>{s}</Link>)}
+     </div>
+     <Image src={m.label==='Men'?'/images/men.webp':'/images/women.webp'}
+      alt={m.label+' campaign'} width={140} height={170} sizes="140px"/></div>}
+   </div>)}
+   <Link href="/shop" prefetch={false} onClick={close}
+    className={pathname==='/shop'?'nav-on':undefined}>Shop All</Link>
+   <Link href="/pages/our-craft" prefetch={false} onClick={close}>Our Craft</Link>
+   <Link href="/stores" prefetch={false} onClick={close}>Stores</Link>
+   <div className="mobile-tools">
+    <Link href="/wishlist" prefetch={false} onClick={close}>Wishlist</Link>
+    <Link href="/account" prefetch={false} onClick={close}>Account</Link>
+   </div>
+  </nav>
+ </header></>;}

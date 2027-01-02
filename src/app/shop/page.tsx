@@ -2,12 +2,12 @@
 import {Suspense,useEffect,useMemo,useState} from 'react'; import {useSearchParams} from 'next/navigation';
 import {PRODUCTS,Product} from '@/lib/products'; import ProductCard from '@/components/ProductCard'; import RecentlyViewed from '@/components/RecentlyViewed'; import Link from 'next/link';
 function ShopInner(){const sp=useSearchParams();const[items,setItems]=useState<Product[]>(PRODUCTS);
- const[fopen,setFopen]=useState(false);const[shown,setShown]=useState(24);const[size,setSize]=useState('');const[colour,setColour]=useState('');const[fabric,setFabric]=useState('');const[max,setMax]=useState(10000);const[sort,setSort]=useState('newest');
+ const[fopen,setFopen]=useState(false);const[shown,setShown]=useState(24);const[size,setSize]=useState('');const[colour,setColour]=useState('');const[fabric,setFabric]=useState(sp.get('fabric')||'');const[max,setMax]=useState(()=>{const m=Number(sp.get('max'));return m>0?m:10000;});const[min]=useState(()=>{const m=Number(sp.get('min'));return m>0?m:0;});const[sort,setSort]=useState('newest');
  useEffect(()=>{fetch('/api/products').then(r=>r.json()).then(d=>{if(d.products)setItems(d.products);}).catch(()=>{});},[]);
  const cat=sp.get('category')||'';const sub=sp.get('sub')||'';const q=(sp.get('q')||'').toLowerCase();
- const list=useMemo(()=>{let l=items.filter(p=>(!cat||p.category===cat)&&(!sub||p.subcategory===sub)&&(!q||[p.name,p.colour,p.fabric,p.subcategory].join(' ').toLowerCase().includes(q))&&(!size||p.sizes.includes(size))&&(!colour||p.colour===colour)&&(!fabric||p.fabric===fabric)&&p.priceInr<=max);
+ const list=useMemo(()=>{let l=items.filter(p=>(!cat||p.category===cat)&&(!sub||p.subcategory===sub)&&(!q||[p.name,p.colour,p.fabric,p.subcategory].join(' ').toLowerCase().includes(q))&&(!size||p.sizes.includes(size))&&(!colour||p.colour===colour)&&(!fabric||p.fabric===fabric)&&p.priceInr<=max&&p.priceInr>=min);
   if(sort==='low')l=[...l].sort((a,b)=>a.priceInr-b.priceInr); if(sort==='high')l=[...l].sort((a,b)=>b.priceInr-a.priceInr);
-  if(sort==='newest')l=[...l].sort((a,b)=>Number(b.isNew)-Number(a.isNew)); return l;},[items,cat,sub,q,size,colour,fabric,max,sort]);
+  if(sort==='newest')l=[...l].sort((a,b)=>Number(b.isNew)-Number(a.isNew)); return l;},[items,cat,sub,q,size,colour,fabric,max,min,sort]);
  const uniq=(k:keyof Product)=>[...new Set(items.map(p=>String(p[k])))];
  useEffect(()=>{setShown(24);},[cat,sub,q,size,colour,fabric,max,sort]);
  const active=[size,colour,fabric].filter(Boolean).length+(max<10000?1:0);
